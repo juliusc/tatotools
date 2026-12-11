@@ -109,6 +109,7 @@ def plan_production2(base_ids,
                     consumables_duration=None,
                     max_weight=None,
                     limit_to_prod_orders=False,
+                    exceed_duration=False,
                     repair_threshold=None,
                     repair_delay=0.0,
                     only_outputs_sellable=True,
@@ -223,7 +224,10 @@ def plan_production2(base_ids,
 
     # Heuristic rounding
     factor = (orders_var.value.max() / 1000)
-    final_orders = (np.floor(orders_var.value / factor) * factor).astype(int)
+    if exceed_duration:
+        final_orders = (np.ceil(orders_var.value / factor) * factor).astype(int)    
+    else:
+        final_orders = (np.floor(orders_var.value / factor) * factor).astype(int)
     return final_orders
 
 

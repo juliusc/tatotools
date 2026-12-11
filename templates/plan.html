@@ -88,6 +88,7 @@
     </label>
     <input type="text" class="text-input" id="max-weight-value" name="max-weight" value="" placeholder="unlimited">
 
+    <div>
     <label id="limit-to-prod-orders-text">
         <input type="checkbox" id="limit-to-prod-orders" unchecked>
         Limit to existing production orders
@@ -95,6 +96,17 @@
             Planned orders will not exceed the existing production orders set at each base.
         </div></div>
     </label>
+    </div>
+
+    <div>
+    <label id="exceed-duration-text">
+        <input type="checkbox" id="exceed-duration" unchecked>
+        Force exceed duration
+        <div class="help-badge">?<div class="help-tooltip">
+            Force the output plan to exceed the specified duration. WARNING: This is not working correctly and has hacky temporary behavior for ManuCo's use case.
+        </div></div>
+    </label>
+    </div>
 
     <div id="repair-settings" class="content">
         <h3>Repair settings</h3>
@@ -410,7 +422,8 @@
             max_weight: $("#max-weight-value").val(),
             repair_threshold: $("#repair-threshold-value").val(),
             repair_delay: $("#repair-delay-value").val(),
-            limit_to_prod_orders: $("#limit-to-prod-orders").prop("checked")
+            limit_to_prod_orders: $("#limit-to-prod-orders").prop("checked"),
+            exceed_duration: $("#exceed-duration").prop("checked")
             // include_consumables: $("#include-consumables").prop("checked"),
             // include_exchange: $("#include-exchange").prop("checked"),
             // only_outputs_sellable: $("#only-outputs-sellable").prop("checked")

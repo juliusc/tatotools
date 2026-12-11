@@ -81,6 +81,9 @@ def compute_plan():
     limit_to_prod_orders = (
         request.args.get("limit_to_prod_orders", "false").lower() == "true"
     )
+    exceed_duration = (
+        request.args.get("exceed_duration", "false").lower() == "true"
+    )
 
     only_outputs_sellable = True if request.args.get("only_outputs_sellable") == "true" else False
 
@@ -96,6 +99,7 @@ def compute_plan():
         consumables_duration=consumables_duration,
         max_weight=max_weight,
         limit_to_prod_orders=limit_to_prod_orders,
+        exceed_duration=exceed_duration,
         only_outputs_sellable=only_outputs_sellable,
         repair_threshold=repair_threshold,
         repair_delay=repair_delay
