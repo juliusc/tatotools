@@ -108,6 +108,7 @@ def plan_production2(base_ids,
                     exchange_orders_data,
                     consumables_duration=None,
                     max_weight=None,
+                    limit_to_prod_orders=False,
                     repair_threshold=None,
                     repair_delay=0.0,
                     only_outputs_sellable=True,
@@ -209,6 +210,9 @@ def plan_production2(base_ids,
     if max_weight is not None:
         constraints.append(cp.sum(cp.multiply(shipping_var, weights_vec), axis=1) <= max_weight)
 
+    if limit_to_prod_orders:
+        constraints.append(orders_var <= lib.get_bases_production_orders(base_ids, bases_data))
+
     prob = cp.Problem(objective, constraints)
     solution = prob.solve(solver=cp.HIGHS, verbose=True)
     # breakpoint()
@@ -223,7 +227,7 @@ def plan_production2(base_ids,
     return final_orders
 
 
-def get_full_production_time(base_id, bases_data, company_data, warehouses_data, limit_by_prod_orders=False):
+def get_full_production_time(base_id, bases_data, company_data, warehouses_data, limit_to_prod_orders=False):
     base_data = bases_data[base_id]
     recipe_to_mats_matrix = lib.get_recipe_to_mats_matrix()
     recipe_time_vec = lib.get_recipe_time_vec(company_data, bases_data)
@@ -253,13 +257,8 @@ def get_full_production_time(base_id, bases_data, company_data, warehouses_data,
         resulting_mats >= 0,
         orders_time_per_building_type / buildings_vec_subset <= 10000
     ]
-    if limit_by_prod_orders:
-        order_limit = np.zeros(lib.RECIPE_VECTOR_SIZE)
-        for prod_order in base_data["productionOrders"]:
-            if prod_order["amt"] == 65535:
-                order_limit[prod_order["rId"]] = float("inf")
-            else:
-                order_limit[prod_order["rId"]] += prod_order["amt"]
+    if limit_to_prod_orders:
+        order_limit = lib.get_base_production_orders(base_data)
         constraints.append(orders_var <= order_limit[possible_recipe_idxs])
 
     prob = cp.Problem(objective, constraints)

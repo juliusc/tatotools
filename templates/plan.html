@@ -88,6 +88,14 @@
     </label>
     <input type="text" class="text-input" id="max-weight-value" name="max-weight" value="" placeholder="unlimited">
 
+    <label id="limit-to-prod-orders-text">
+        <input type="checkbox" id="limit-to-prod-orders" unchecked>
+        Limit to existing production orders
+        <div class="help-badge">?<div class="help-tooltip">
+            Planned orders will not exceed the existing production orders set at each base.
+        </div></div>
+    </label>
+
     <div id="repair-settings" class="content">
         <h3>Repair settings</h3>
             <label id="repair-threshold">Repair threshold
@@ -104,6 +112,7 @@
             </label>
             <input type="text" class="text-input" id="repair-delay-value" name="repair-delay" value="12" placeholder="0">
 
+            
     <!-- <label id="count-sell-orders-text">
         <input type="checkbox" id="count-sell-orders" unchecked>
         Count 
@@ -111,14 +120,14 @@
             TODO
         </div></div>
     </label> -->
-    <label id="only-outputs-sellable-text">
+    <!-- <label id="only-outputs-sellable-text">
         <input type="checkbox" id="only-outputs-sellable" unchecked>
         Only outputs are sellable.
         <div class="help-badge">?<div class="help-tooltip">
             If checked, only revenue from selling output items is counted.
             This heavily encourages using up existing inputs rather than switching away.
         </div></div>
-    </label>
+    </label> -->
     <!-- <br> -->
 
 </div>
@@ -355,6 +364,7 @@
             max_weight: $("#max-weight-value").val(),
             repair_threshold: $("#repair-threshold-value").val(),
             repair_delay: $("#repair-delay-value").val(),
+            limit_to_prod_orders: $("#limit-to-prod-orders").prop("checked")
             // include_consumables: $("#include-consumables").prop("checked"),
             // include_exchange: $("#include-exchange").prop("checked"),
             // only_outputs_sellable: $("#only-outputs-sellable").prop("checked")

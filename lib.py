@@ -223,6 +223,24 @@ def get_base_storage_matrix(base_ids, bases_data, warehouses_data):
     return m
 
 
+def get_base_production_orders(base_data):
+    v = np.zeros(RECIPE_VECTOR_SIZE)
+    for prod_order in base_data["productionOrders"]:
+        if prod_order["amt"] == 65535:
+            v[prod_order["rId"]] = float("inf")
+        else:
+            v[prod_order["rId"]] += prod_order["amt"]
+    return v
+
+
+def get_bases_production_orders(base_ids, bases_data):
+    m = np.zeros((len(base_ids), RECIPE_VECTOR_SIZE))
+    for i, base_id in enumerate(base_ids):
+        base_data = bases_data[base_id]
+        m[i] = get_base_production_orders(base_data)
+    return m
+
+
 def get_total_base_consumption(base_data):
     vec = np.zeros(MAT_VECTOR_SIZE)
     for mat_data in base_data["workforce"]["consumptionMaterials"]:

@@ -73,6 +73,9 @@ def compute_plan():
     repair_threshold = float(repair_threshold) if repair_threshold else None
     repair_delay = request.args["repair_delay"]
     repair_delay = float(repair_delay) / 24 if repair_delay else 0.0
+    limit_to_prod_orders = (
+        request.args.get("limit_to_prod_orders", "false").lower() == "true"
+    )
 
     only_outputs_sellable = True if request.args.get("only_outputs_sellable") == "true" else False
 
@@ -87,6 +90,7 @@ def compute_plan():
         exchange_orders_data,
         consumables_duration=consumables_duration,
         max_weight=max_weight,
+        limit_to_prod_orders=limit_to_prod_orders,
         only_outputs_sellable=only_outputs_sellable,
         repair_threshold=repair_threshold,
         repair_delay=repair_delay
@@ -146,8 +150,8 @@ def compute_supplies():
 
         min_consum_time = (storage_vec[consum_mats] / consum_vec[consum_mats]).min()
 
-        prod_time_max = optimization.get_full_production_time(base_id, bases_data, company_data, warehouses_data, limit_by_prod_orders=False)
-        prod_time_actual = optimization.get_full_production_time(base_id, bases_data, company_data, warehouses_data, limit_by_prod_orders=True)
+        prod_time_max = optimization.get_full_production_time(base_id, bases_data, company_data, warehouses_data, limit_to_prod_orders=False)
+        prod_time_actual = optimization.get_full_production_time(base_id, bases_data, company_data, warehouses_data, limit_to_prod_orders=True)
 
         rows.append({
             "name": base_data["name"],
