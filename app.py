@@ -2,7 +2,7 @@ import math
 
 from collections import defaultdict
 
-from flask import Flask, render_template, jsonify, redirect, request
+from flask import Flask, render_template, jsonify, redirect, request, send_from_directory
 import requests
 import json
 import os
@@ -30,6 +30,10 @@ def handle_app_error(e):
 @app.route('/')
 def index():
     return redirect("/plan")
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_from_directory(os.path.join(app.root_path, 'static'),'favicon.ico', mimetype='image/vnd.microsoft.icon')
 
 
 @app.route('/apikey')
