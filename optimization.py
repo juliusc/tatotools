@@ -219,7 +219,7 @@ def plan_production2(base_ids,
 
     # Heuristic rounding
     factor = (orders_var.value.max() / 1000)
-    final_orders = (np.ceil(orders_var.value / factor) * factor).astype(int)
+    final_orders = (np.floor(orders_var.value / factor) * factor).astype(int)
     return final_orders
 
 
