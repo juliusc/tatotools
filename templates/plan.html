@@ -58,7 +58,7 @@
     </div>
 </div>
 
-<div class="content">
+<div class="content", id="plan-settings">
     <h2>Plan settings</h2>
     <label id="budget-text">Budget:
         <div class="help-badge">?<div class="help-tooltip">
@@ -159,6 +159,45 @@
     // }
     let dragging = false;
     let dragEnables = true;
+
+    const PLAN_INPUTS_KEY = "compute-plan-inputs";
+    const PLAN_INPUT_SELECTOR = "#plan-settings input[id]";
+
+    function savePlanInputs() {
+        const values = {};
+
+        $(PLAN_INPUT_SELECTOR).each(function () {
+            values[this.id] = this.type === "checkbox"
+                ? $(this).prop("checked")
+                : $(this).val();
+        });
+
+        localStorage.setItem(PLAN_INPUTS_KEY, JSON.stringify(values));
+    }
+
+    function restorePlanInputs() {
+        let values;
+
+        try {
+            values = JSON.parse(localStorage.getItem(PLAN_INPUTS_KEY) || "{}");
+        } catch {
+            // Ignore malformed storage and retain the HTML defaults.
+            return;
+        }
+
+        $(PLAN_INPUT_SELECTOR).each(function () {
+            if (!Object.prototype.hasOwnProperty.call(values, this.id)) {
+                return;
+            }
+
+            if (this.type === "checkbox") {
+                $(this).prop("checked", values[this.id] === true);
+            } else {
+                $(this).val(values[this.id]);
+            }
+        });
+    }
+
 
     function setConsumablesDurationPlaceholder() {
         $("#consumables-duration-value").attr("placeholder", $("#duration-value").val());
@@ -337,6 +376,13 @@
 
         $(`#repair-settings`).toggleClass("collapsed")
 
+        restorePlanInputs();
+        // Auto-save all settings
+        $("#plan-settings").on(
+            "input change",
+            "input[id]",
+            savePlanInputs
+        );
 
     });
 
