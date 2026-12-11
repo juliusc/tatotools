@@ -41,6 +41,11 @@ def apikey():
     return render_template('apikey.html')
 
 
+@app.route('/settings')
+def settings():
+    return render_template('settings.html')
+
+
 @app.route('/plan')
 def plan():
     return render_template('plan.html')

@@ -250,7 +250,7 @@
     
     <div class="nav-menu">
         <a href="{{ url_for('plan') }}" class="{{ 'active' if request.endpoint == 'plan' else '' }}">Plan production</a>
-        <a href="{{ url_for('apikey') }}" class   ="{{ 'active' if request.endpoint == 'apikey' else '' }}">API key</a>
+        <a href="{{ url_for('settings') }}" class   ="{{ 'active' if request.endpoint == 'settings' else '' }}">Settings</a>
         <div class="msg-bar">
         <div id="msg-success" class="msg-success"></div>
         <div id="msg-error" class="msg-error"></div>

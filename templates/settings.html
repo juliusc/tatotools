@@ -26,6 +26,15 @@
 
 </div>
 
+<div class="content">
+    <button id="clear-input-cache" class="action-button">Clear input cache</button>
+    <div class="help-badge">?<div class="help-tooltip">
+        Clear cached input values to restore them to default values. 
+    </div></div>
+
+</div>
+
+
 <script>
 
     function maskString(str) {
@@ -46,6 +55,12 @@
         } else {
             $("#enter").show();
         }
+        $("#clear-input-cache").click(function () {
+            localStorage.removeItem("compute-plan-inputs");
+            $("#msg-success").text(
+                "Cached input values cleared"
+            );
+        });
     });
 
     $("#save-btn").click(function () {
